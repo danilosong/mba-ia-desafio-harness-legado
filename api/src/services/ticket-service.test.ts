@@ -1,13 +1,16 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { TicketService, formatTicketRef } from './ticket-service'
-import { HttpError } from '../http/errors'
-import { CurrentUser, Ticket } from '../domain/ticket'
+import { TicketService } from './ticket-service'
+import { ApplicationError } from '../domain/errors'
+import { CurrentUser, Ticket, formatTicketRef } from '../domain/ticket'
 import { TicketFilter, TicketRepository, TicketUpdate } from '../repositories/ticket-repository'
 import { ReplyRepository } from '../repositories/reply-repository'
 
 class FakeTicketRepository implements TicketRepository {
   items: Ticket[] = []
   seq = 0
+
+  async findPendingTriage() { return [] }
+  async stats() { return { byStatus: {}, byCategory: {}, byPriority: {} } }
 
   async create(data: { title: string; description: string; customerId: string }) {
     this.seq++
@@ -54,10 +57,10 @@ class FakeTicketRepository implements TicketRepository {
 }
 
 class FakeReplyRepository implements ReplyRepository {
-  items: any[] = []
+  items: Array<{ id: string; ticketId: string; authorId: string; body: string; createdAt: Date; author: { id: string; name: string; role: 'customer' | 'agent' | 'admin' } }> = []
 
   async create(data: { ticketId: string; authorId: string; body: string }) {
-    const reply = { id: `reply-${this.items.length + 1}`, ...data, createdAt: new Date() }
+    const reply = { id: `reply-${this.items.length + 1}`, ...data, createdAt: new Date(), author: { id: data.authorId, name: 'Autor', role: 'customer' as const } }
     this.items.push(reply)
     return reply
   }
@@ -70,8 +73,9 @@ const otherAgent: CurrentUser = { id: 'a2', role: 'agent' }
 const admin: CurrentUser = { id: 'adm', role: 'admin' }
 
 async function expectHttpError(promise: Promise<unknown>, status: number, code: string) {
-  const err: any = await promise.catch((e) => e)
-  expect(err).toBeInstanceOf(HttpError)
+  const err: unknown = await promise.catch((e: unknown) => e)
+  expect(err).toBeInstanceOf(ApplicationError)
+  if (!(err instanceof ApplicationError)) throw err
   expect(err.status).toBe(status)
   expect(err.code).toBe(code)
 }
