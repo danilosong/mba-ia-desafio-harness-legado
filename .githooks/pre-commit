@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -e
+# G1 (tipos) e G2 (lint) são bloqueios explícitos; executa todos os gates.
+npm run gates

@@ -1,0 +1,1 @@
+{"$schema":"https://unpkg.com/knip@5/schema.json","entry":["src/main.ts","src/jobs/triage-worker.ts","prisma/seed.ts","test/integration/**/*.{ts,tsx}","vitest.config.mts","vitest.integration.config.mts"],"project":["src/**/*.{ts,tsx}","prisma/**/*.ts","test/**/*.ts"],"vitest":{"config":"vitest.config.mts"}}
