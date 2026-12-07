@@ -56,4 +56,4 @@ Cada ocorrência abaixo levou a uma proteção no harness.
 - **Agente:** agentes que escreveram o legado (autores do `CLAUDE.md` original); erro detectado pelo Claude arquiteto ao executar os comandos documentados.
 - **O que aconteceu:** `CLAUDE.md` dizia para usar `npm run migrate`, `api/src/controllers/`, `api/tests/` e Axios no front, além de sugerir `any` e matar processos por nome. O script não existe em nenhum `package.json` e as pastas não existem. Axios estava declarado, mas o front usava `fetch`; a dependência foi removida pelo gate G10 no commit `08fdecd`.
 - **Prevenção:** `CLAUDE.md` agora encaminha ao índice curto `AGENTS.md`, com comandos e caminhos conferidos; os detalhes ficam no README e nos documentos de gates e incidentes.
-- **Commit:** `PENDENTE-DOCS` — substituir pelo hash do commit desta documentação.
+- **Commit:** `0c4f89a`.
